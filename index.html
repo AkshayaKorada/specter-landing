@@ -7,16 +7,14 @@
 <meta name="description" content="For early-stage VCs: use ChatGPT or Claude for deal sourcing. Connect Specter and meet founders before the round, from live signals, not your AI’s memory.">
 <!--
   Practice deployment: kept out of search so it never competes with tryspecter.com
-  or gets cited as an official Specter page. In production, delete the robots tag and
-  serve the page at the canonical URL below.
+  or gets cited as an official Specter page. No canonical link, site name or Specter
+  social handle: this concept page does not claim to be published by Specter.
 -->
 <meta name="robots" content="noindex, nofollow">
-<link rel="canonical" href="https://www.tryspecter.com/use-cases/ai-deal-sourcing">
 <meta name="theme-color" content="#4459e8">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Specter">
 <meta property="og:title" content="Meet founders before the round, right inside ChatGPT or Claude">
 <meta property="og:description" content="For early-stage VCs: ask your AI who just left to build and which investors are already circling. Specter answers from live data on 700M+ people and 50M+ companies.">
 <meta property="og:url" content="https://akshayakorada.github.io/specter-landing/">
@@ -24,9 +22,9 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:site" content="@specterhq">
 <link rel="preload" href="assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+.cta-row{display:flex;justify-content:center;margin:0}
 @font-face{font-family:"Geist";src:url(assets/fonts/geist-latin.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
 @font-face{font-family:"Geist Mono";src:url(assets/fonts/geist-mono-latin.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
 :root{
@@ -105,17 +103,9 @@ h1,h2,h3{color:var(--g950);font-weight:500;text-wrap:balance}
 .btn .arrow{display:inline-block;width:0;opacity:0;overflow:hidden;transform:translateX(-4px);transition:all .3s ease}
 .btn:hover .arrow,.btn:focus-visible .arrow{width:1em;margin-left:8px;opacity:1;transform:translateX(0)}
 
-/* Email capture: same pattern as tryspecter.com (GET /contact?email=) */
-.capture{position:relative;display:flex;align-items:center;gap:6px;max-width:520px;margin:0 auto;padding:6px;background:#fff;border:1px solid var(--g200);border-radius:999px;box-shadow:var(--shadow)}
-.capture input[type=email]{flex:1;min-width:0;border:0;outline:0;background:transparent;font:inherit;font-size:17px;color:var(--g900);padding:12px 8px 12px 20px}
-.capture input::placeholder{color:var(--g500)}
 /* Both forms sit on a blue band, so focus shows as a white ring around the field */
-.capture:focus-within{border-color:var(--brand-200);box-shadow:var(--shadow),0 0 0 2px var(--brand-600),0 0 0 4px #fff}
 .note{margin-top:14px;font-size:14px;color:#ffffffeb}
 @media (max-width:520px){
-  .capture{flex-direction:column;border-radius:20px;padding:8px}
-  .capture input[type=email]{width:100%;padding:12px 14px;text-align:center}
-  .capture .btn{width:100%}
 }
 
 /* 1. Hero: a full-bleed band of Specter blue. Brand-600 is the shade that keeps white text above 4.5:1.
@@ -133,14 +123,14 @@ h1,h2,h3{color:var(--g950);font-weight:500;text-wrap:balance}
 .trust{margin:48px auto 0;font-size:14px;line-height:1.6;color:#ffffffeb}
 .trust strong{color:#fff;font-weight:500}
 /* A framed logo grid, as on tryspecter.com's "Trusted by 400+ elite firms" strip: thin white lines between the cells */
-.logos{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;max-width:1000px;margin:16px auto 0;background:#ffffff2e;border:1px solid #ffffff2e;border-radius:16px;overflow:hidden}
+.logos{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;max-width:1000px;margin:16px auto 0;background:#ffffff2e;border:1px solid #ffffff2e;border-radius:16px;overflow:hidden}
 .logos li{display:grid;place-items:center;height:64px;padding:0 12px;background:var(--brand-600);transition:background-color .35s ease}
 .logos li:hover{background:var(--brand)}
-/* White logos: invert the dark ink to white, and the screen blend drops what was light, so Bain Capital's shaded emblem keeps its shape.
-   Brightness first evens out the source files, which run from pure black (Peak XV, Goldman Sachs) to mid-gray (Felicis). */
+/* White logos: invert the dark ink to white; the screen blend drops what was light.
+   Brightness first evens out the source files, which run from pure black (Peak XV) to mid-gray (Felicis). */
 .logos img{display:block;width:auto;height:calc(var(--h) * .75);object-fit:contain;filter:grayscale(1) brightness(var(--k,1)) invert(1);mix-blend-mode:screen;opacity:.9;transition:transform .5s var(--ease)}
-.l-index{--h:24px}.l-bessemer{--h:32px;--k:.5}.l-felicis{--h:24px;--k:.27}.l-peakxv{--h:28px}.l-bain{--h:23px}.l-goldman{--h:30px}
-@media (min-width:760px){.logos{grid-template-columns:repeat(6,minmax(0,1fr))}.logos li{height:76px}.logos img{height:var(--h)}}
+.l-index{--h:24px}.l-bessemer{--h:32px;--k:.5}.l-felicis{--h:24px;--k:.27}.l-peakxv{--h:28px}
+@media (min-width:760px){.logos{grid-template-columns:repeat(4,minmax(0,1fr))}.logos li{height:76px}.logos img{height:var(--h)}}
 
 /* Hero demo: an AI assistant with Specter connected. It tilts back and settles flat as it scrolls up. */
 .demo{position:relative;max-width:1120px;margin:56px auto 0;padding:0 0 96px}
@@ -522,8 +512,8 @@ html:not(.js) .chat+.chat{display:none}
 @keyframes halo{from{opacity:.55;transform:none}to{opacity:0;transform:scale(1.5)}}
 @keyframes press{50%{transform:scale(.86);box-shadow:inset 0 0 0 1px var(--brand-200),0 0 0 4px var(--brand-100)}}
 /* Hero: the copy and logos rise in on load, two signal cards float, and now and then a light crosses the logo grid */
-.motion .hero>.pill,.motion .hero>h1,.motion .hero>.sub,.motion .hero>.capture,.motion #trust-label{animation:rise 1.1s var(--ease) backwards}
-.motion .hero>h1{animation-delay:.08s}.motion .hero>.sub{animation-delay:.18s}.motion .hero>.capture{animation-delay:.28s}.motion #trust-label{animation-delay:.38s}
+.motion .hero>.pill,.motion .hero>h1,.motion .hero>.sub,.motion .hero>.cta-row,.motion #trust-label{animation:rise 1.1s var(--ease) backwards}
+.motion .hero>h1{animation-delay:.08s}.motion .hero>.sub{animation-delay:.18s}.motion .hero>.cta-row{animation-delay:.28s}.motion #trust-label{animation-delay:.38s}
 .motion .logos img{animation:fade-up .9s var(--ease) backwards}
 .motion .logos li:nth-child(1) img{animation-delay:.5s}.motion .logos li:nth-child(2) img{animation-delay:.56s}.motion .logos li:nth-child(3) img{animation-delay:.62s}.motion .logos li:nth-child(4) img{animation-delay:.68s}.motion .logos li:nth-child(5) img{animation-delay:.74s}.motion .logos li:nth-child(6) img{animation-delay:.8s}
 .motion .logos li:hover img{transform:scale(1.07)}
@@ -628,13 +618,12 @@ html:not(.js) .chat+.chat{display:none}
     },
     {
       "@type": "WebPage",
-      "@id": "https://www.tryspecter.com/use-cases/ai-deal-sourcing#webpage",
-      "url": "https://www.tryspecter.com/use-cases/ai-deal-sourcing",
+      "@id": "https://akshayakorada.github.io/specter-landing/#webpage",
+      "url": "https://akshayakorada.github.io/specter-landing/",
       "name": "How to Use ChatGPT or Claude for VC Deal Sourcing",
       "description": "For early-stage VCs: use ChatGPT or Claude for deal sourcing. Connect Specter and meet founders before the round, from live signals, not your AI’s memory.",
       "about": {"@id": "https://www.tryspecter.com/mcp#software"},
       "audience": {"@type": "BusinessAudience", "audienceType": "Early-stage venture capital investors at pre-seed to Series A funds"},
-      "publisher": {"@id": "https://www.tryspecter.com/#organization"},
       "inLanguage": "en"
     },
     {
@@ -702,15 +691,7 @@ html:not(.js) .chat+.chat{display:none}
     <h1 id="hero-title">Meet founders <span class="hl">before the round</span>.</h1>
     <p class="sub">You know how to judge a founder. The hard part is finding them first. With Specter in ChatGPT or Claude, ask who just left to build and which investors are circling.</p>
 
-    <form class="capture" action="https://www.tryspecter.com/contact" method="get" data-cta="hero">
-      <label class="sr-only" for="email-hero">Work email</label>
-      <input id="email-hero" type="email" name="email" autocomplete="email" placeholder="Enter your work email">
-      <input type="hidden" name="utm_source" value="ai-deal-sourcing-page">
-      <input type="hidden" name="utm_medium" value="landing-page">
-      <input type="hidden" name="utm_campaign" value="early-stage-vc-mcp">
-      <input type="hidden" name="utm_content" value="hero">
-      <button class="btn btn-primary btn-lg" type="submit">Book a 15-min demo<span class="arrow" aria-hidden="true">→</span></button>
-    </form>
+    <p class="cta-row"><a class="btn btn-primary btn-lg" data-cta="hero" href="https://www.tryspecter.com/contact?utm_source=ai-deal-sourcing-page&amp;utm_medium=landing-page&amp;utm_campaign=early-stage-vc-mcp&amp;utm_content=hero">Book a 15-min demo<span class="arrow" aria-hidden="true">→</span></a></p>
     <div class="trust">
       <p id="trust-label">Trusted by <strong>400+ investment firms</strong>, including</p>
       <!-- Logos copied from tryspecter.com/logos/, the strip on Specter's homepage. Heights follow that strip. -->
@@ -719,8 +700,6 @@ html:not(.js) .chat+.chat{display:none}
         <li><img class="l-bessemer" src="assets/logos/bessemer.webp" alt="Bessemer Venture Partners" width="223" height="96" decoding="async"></li>
         <li><img class="l-felicis" src="assets/logos/felicis.webp" alt="Felicis" width="268" height="72" decoding="async"></li>
         <li><img class="l-peakxv" src="assets/logos/peak-xv.webp" alt="Peak XV Partners" width="256" height="96" decoding="async"></li>
-        <li><img class="l-bain" src="assets/logos/bain-capital.webp" alt="Bain Capital" width="473" height="78" decoding="async"></li>
-        <li><img class="l-goldman" src="assets/logos/goldman-sachs.webp" alt="Goldman Sachs" width="215" height="90" decoding="async"></li>
       </ul>
     </div>
 
@@ -970,14 +949,6 @@ html:not(.js) .chat+.chat{display:none}
           </div>
         </div>
       </li>
-      <li class="tile tile-sm" data-reveal>
-        <h3>Every data point, one call away.</h3>
-        <p>REST endpoints for companies, people, investors, and signals — 250+ data points per call.</p>
-      </li>
-      <li class="tile tile-sm" data-reveal>
-        <h3>The dataset, delivered in bulk.</h3>
-        <p>Full refreshes straight to AWS S3, Google Cloud, or Snowflake — the same data underneath the platform.</p>
-      </li>
     </ul>
     <p class="viz-note">The pictures use sample records from Specter’s homepage.</p>
   </section>
@@ -1074,15 +1045,7 @@ html:not(.js) .chat+.chat{display:none}
   <section class="final" aria-labelledby="final-title">
     <h2 id="final-title" data-reveal>Be in the conversation <span class="hl">first</span>.</h2>
     <p class="final-sub">Book a 15-minute demo, likely with Marco, Phil or Alex. Then try Specter free for seven days.</p>
-    <form class="capture" action="https://www.tryspecter.com/contact" method="get" data-cta="final">
-      <label class="sr-only" for="email-final">Work email</label>
-      <input id="email-final" type="email" name="email" autocomplete="email" placeholder="Enter your work email">
-      <input type="hidden" name="utm_source" value="ai-deal-sourcing-page">
-      <input type="hidden" name="utm_medium" value="landing-page">
-      <input type="hidden" name="utm_campaign" value="early-stage-vc-mcp">
-      <input type="hidden" name="utm_content" value="final">
-      <button class="btn btn-primary btn-lg" type="submit">Book a 15-min demo<span class="arrow" aria-hidden="true">→</span></button>
-    </form>
+    <p class="cta-row"><a class="btn btn-primary btn-lg" data-cta="final" href="https://www.tryspecter.com/contact?utm_source=ai-deal-sourcing-page&amp;utm_medium=landing-page&amp;utm_campaign=early-stage-vc-mcp&amp;utm_content=final">Book a 15-min demo<span class="arrow" aria-hidden="true">→</span></a></p>
     <p class="note">MCP included with every seat · 100 free tool calls a day · Plans sized on a call</p>
   </section>
 </main>
